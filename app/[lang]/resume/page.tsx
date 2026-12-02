@@ -52,7 +52,6 @@ export default async function ResumePage({ params }: PageProps) {
   const resolvedParams = await params;
   const lang = (resolvedParams.lang === 'ur' ? 'ur' : 'en') as Locale;
   const dict = dictionaries[lang] || dictionaries.en;
-
   const skillsList = [
     "Next.js", "TypeScript", "React.js", "Node.js", "Express.js",
     "Tailwind CSS", "Flutter", "Supabase", "PostgreSQL", "MongoDB",
@@ -115,7 +114,7 @@ export default async function ResumePage({ params }: PageProps) {
           <div className="mt-[3.4rem] flex flex-col md:flex-row md:items-start gap-8 md:gap-10">
             <div className="relative size-[8.4375rem] shrink-0 overflow-hidden rounded-full bg-gradient-to-b from-neutral-100 to-neutral-400 dark:from-neutral-700 dark:to-neutral-900">
               <Image
-                src="/profile.jpg"
+                src="/profile.png"
                 alt="Hassaan Ahmed"
                 fill
                 sizes="135px"

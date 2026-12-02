@@ -31,7 +31,6 @@ export const en = {
     email: "hassaankhawaja07@gmail.com",
     phone: "+92 340 0570890",
     summary: "Full-stack developer experienced in building scalable web applications, custom administrative dashboards, and real-time backend architectures.",
-
   },
   common: {
     all:"All",

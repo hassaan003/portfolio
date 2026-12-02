@@ -126,3 +126,63 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .scroll-hint-bounce { animation: none; }
 }
+
+/* ---------- Landing page call-to-action links ---------- */
+@keyframes cta-rise {
+  from { opacity: 0; transform: translateY(0.8rem); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes cta-nudge {
+  0%, 60%, 100% { transform: translateX(0); }
+  75%           { transform: translateX(calc(var(--dir, 1) * 0.5rem)); }
+  90%           { transform: translateX(0); }
+}
+
+.cta-link {
+  animation: cta-rise 0.7s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+.cta-link:nth-child(1) { animation-delay: 0.5s; }
+.cta-link:nth-child(2) { animation-delay: 0.65s; }
+
+/* Underline: faint line always, solid line draws in on hover */
+/* Underline: faint line always, solid line draws in on hover */
+.cta-text {
+  background-image:
+    linear-gradient(var(--brand), var(--brand)),
+    linear-gradient(
+      color-mix(in srgb, var(--brand) 35%, transparent),
+      color-mix(in srgb, var(--brand) 35%, transparent)
+    );
+  background-repeat: no-repeat;
+  background-position: left 0 bottom 0.28em;
+  background-size: 0% 1px, 100% 1px;
+  transition: background-size 0.35s ease;
+}
+[dir="rtl"] .cta-text {
+  background-position: right 0 bottom 0.28em;
+}
+.cta-link:hover .cta-text,
+.cta-link:focus-visible .cta-text {
+  background-size: 100% 1px, 100% 1px;
+}
+
+/* Arrow: small nudge now and then, slides forward on hover */
+.cta-arrow {
+  display: inline-flex;
+  transition: transform 0.25s ease;
+  animation: cta-nudge 3.2s ease-in-out 2s infinite;
+}
+.cta-link:nth-child(2) .cta-arrow { animation-delay: 2.4s; }
+[dir="rtl"] .cta-arrow { --dir: -1; }
+
+.cta-link:hover .cta-arrow,
+.cta-link:focus-visible .cta-arrow {
+  animation: none;
+  transform: translateX(calc(var(--dir, 1) * 0.5rem));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cta-link,
+  .cta-arrow { animation: none; }
+}

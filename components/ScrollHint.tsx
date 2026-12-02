@@ -37,7 +37,7 @@ export default function ScrollHint() {
       window.removeEventListener('resize', update);
     };
   }, []);
-
+  
   return (
     // Zero-height wrapper that sticks to the bottom of the scroll area
     <div ref={ref} aria-hidden className="sticky bottom-0 z-10 h-0">

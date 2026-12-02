@@ -61,19 +61,23 @@ async function HeroContent({ params }: PageProps) {
         {/* Resume Button */}
         <Link
           href={`/${lang}/resume`}
-          className="inline-flex h-14 items-center justify-center gap-2 px-5 text-foreground normal-case transition-all hover:opacity-80"
+          className="cta-link inline-flex h-14 items-center justify-center gap-2 px-5 text-[1.25rem] text-brand normal-case"
         >
-          {dict.hero.viewResume}
-          <ArrowRight className="size-4 rtl:rotate-180" />
+          <span>{dict.hero.viewResume}</span>
+          <span className="cta-arrow" aria-hidden>
+            <ArrowRight className="size-5 rtl:rotate-180" />
+          </span>
         </Link>
 
         {/* Projects Button */}
         <Link
           href={`/${lang}/projects`}
-          className="inline-flex h-14 items-center justify-center gap-2 px-5 text-foreground normal-case transition-all hover:opacity-80"
+          className="cta-link inline-flex h-14 items-center justify-center gap-2 px-5 text-[1.25rem] text-brand normal-case"
         >
-          {dict.hero.viewProjects}
-          <ArrowRight className="size-4 rtl:rotate-180" />
+          <span>{dict.hero.viewProjects}</span>
+          <span className="cta-arrow" aria-hidden>
+            <ArrowRight className="size-5 rtl:rotate-180" />
+          </span>
         </Link>
       </div>
 
